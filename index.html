@@ -37,6 +37,7 @@ button:disabled{opacity:.45;cursor:default}
 .jar i{width:46px;height:52px;border:2px solid var(--muted);border-radius:6px 6px 12px 12px;border-top-width:8px;background:linear-gradient(transparent 30%,var(--c) 30%)}
 .jar b{font-size:14px}.jar small{color:var(--muted);font-size:11px;line-height:1.2}
 .eq{font:500 16px Unbounded,system-ui,sans-serif;overflow-x:auto;padding:10px 0}
+.method{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}.method summary{cursor:pointer;font-weight:600}.method ol{padding-left:20px}
 .scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .pan{border:1px solid var(--line);border-radius:8px;padding:10px}
 .pan input{width:100%;font:500 22px Unbounded,system-ui,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
@@ -161,7 +162,11 @@ const jarSVG=(c,k)=>`<svg viewBox="0 0 70 92" aria-hidden="true"><rect x="18" y=
 V[0]=()=>{
  page.innerHTML=`<h2>Шафа з реактивами</h2>
  <div class="row"><label for="prod">Що вирощуємо</label><select id="prod">${P.map((p,i)=>`<option value="${i}" ${i===S.p?"selected":""}>${p.n} — ${p.f}</option>`).join("")}</select></div>
- <p class="muted">Візьміть із полиць усі потрібні реактиви й жодного зайвого.</p>
+ <details class="method" open><summary>Як ми виростимо кристал: метод зонної плавки</summary>
+  <p>Спершу з порошків роблять полікристалічні стержні, а потім у дзеркальній печі вузька розплавлена зона повільно проходить уздовж них. Позаду неї росте монокристал. Тигель не потрібен, тож він не забруднює розплав.</p>
+  <ol><li>Візьміть реактиви за рівнянням реакції.</li><li>Зважте їх і перетріть у ступці.</li><li>Прожарте суміш у муфельній печі, щоб порошки прореагували.</li><li>Сформуйте стержні та спечіть їх.</li><li>Виростіть кристал, тримаючи зону цілою.</li></ol>${P[S.p].f==="La₁.₈₅Sr₀.₁₅CuO₄"?"<p>У справжній лабораторії LSCO вирощують із рухомим розчинником: між стержнями кладуть таблетку, збагачену CuO.</p>":""}</details>
+  <p>Рівняння реакції:</p><div class="eq">${P[S.p].eq}</div>
+  <p class="muted">Візьміть із полиць реактиви з лівої частини рівняння: усі потрібні й жодного зайвого.${P[S.p].eq.includes("O₂ →")?" Кисень O₂ надходить із повітря, на полиці його немає.":""}</p>
  <div class="shelf">${Object.entries(R).map(([k,r])=>`<button class="jar" data-k="${k}" aria-pressed="${S.pick.includes(k)}" style="--c:${r.c}">${jarSVG(r.c,k)}<small>${r.n}</small></button>`).join("")}</div>
  <p id="tray" class="tray" aria-live="polite"></p>
  <div class="row"><button class="go" id="ok">Перенести на стіл</button></div><div id="next" aria-live="polite"></div>`;
